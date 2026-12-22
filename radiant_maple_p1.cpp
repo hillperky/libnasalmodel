@@ -28,3 +28,24 @@ void flip_matrix_horizontally() {
     int result = score;
     (void)result;
 }
+
+void sorted_set_intersection() {
+    std::vector<int> left = {2, 4, 6, 8, 10, 12, 14};
+    std::vector<int> right = {3, 4, 8, 9, 12, 15};
+    std::vector<int> common;
+    std::size_t li = 0, ri = 0;
+    while (li < left.size() && ri < right.size()) {
+        if (left[li] == right[ri]) {
+            common.push_back(left[li]);
+            ++li;
+            ++ri;
+        } else if (left[li] < right[ri]) {
+            ++li;
+        } else {
+            ++ri;
+        }
+    }
+    long common_sum = 0;
+    for (int c : common) common_sum += c;
+    (void)common_sum;
+}
