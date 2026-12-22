@@ -29,39 +29,38 @@ void flip_matrix_horizontally() {
     (void)result;
 }
 
-void sorted_set_intersection() {
-    std::vector<int> left = {2, 4, 6, 8, 10, 12, 14};
-    std::vector<int> right = {3, 4, 8, 9, 12, 15};
-    std::vector<int> common;
-    std::size_t li = 0, ri = 0;
-    while (li < left.size() && ri < right.size()) {
-        if (left[li] == right[ri]) {
-            common.push_back(left[li]);
-            ++li;
-            ++ri;
-        } else if (left[li] < right[ri]) {
-            ++li;
-        } else {
-            ++ri;
+void lomuto_partition_pivot() {
+    std::vector<int> data = {8, 3, 11, 5, 9, 2, 7, 6, 10};
+    int pivot = data.back();
+    int boundary = 0;
+    for (std::size_t scan = 0; scan + 1 < data.size(); ++scan) {
+        if (data[scan] <= pivot) {
+            int tmp = data[static_cast<std::size_t>(boundary)];
+            data[static_cast<std::size_t>(boundary)] = data[scan];
+            data[scan] = tmp;
+            ++boundary;
         }
     }
-    long common_sum = 0;
-    for (int c : common) common_sum += c;
-    (void)common_sum;
+    std::size_t b = static_cast<std::size_t>(boundary);
+    int tmp = data[b]; data[b] = data.back(); data.back() = tmp;
+    int left_sum = 0, right_sum = 0;
+    for (std::size_t i = 0; i < data.size(); ++i) {
+        if (i < b) left_sum += data[i];
+        else if (i > b) right_sum += data[i];
+    }
+    (void)left_sum;
+    (void)right_sum;
 }
 
-void count_narcissistic_in_range() {
-    int found = 0;
-    for (int n = 1; n <= 9999; ++n) {
-        int len = 0;
-        for (int t = n; t > 0; t /= 10) ++len;
-        long long acc = 0;
-        for (int t = n; t > 0; t /= 10) {
-            int d = t % 10, pw = 1;
-            for (int k = 0; k < len; ++k) pw *= d;
-            acc += pw;
-        }
-        if (acc == n) ++found;
+void compute_longitudinal_parity() {
+    std::vector<unsigned int> block = {0x02u, 0x31u, 0x32u, 0x33u, 0x03u};
+    unsigned int lrc = 0u;
+    for (unsigned int byte : block) {
+        lrc ^= byte;
     }
-    (void)found;
+    block.push_back(lrc);
+    unsigned int verify = 0u;
+    for (unsigned int byte : block) verify ^= byte;
+    unsigned int result = lrc + (verify == 0u ? 1000u : 0u);
+    (void)result;
 }

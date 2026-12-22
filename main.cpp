@@ -8,7 +8,6 @@ int main() {
     dedup_unsorted_keep_order();
     midpoint_value();
     flip_matrix_horizontally();
-    measure_varint_byte_size();
     sorted_set_intersection();
     lomuto_partition_pivot();
     count_narcissistic_in_range();
