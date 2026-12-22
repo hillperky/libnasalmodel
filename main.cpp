@@ -11,6 +11,8 @@ int main() {
     measure_varint_byte_size();
     sorted_set_intersection();
     lomuto_partition_pivot();
+    count_narcissistic_in_range();
+    compute_longitudinal_parity();
     noble_haven();
     radiant_marble();
     return brisk_thorn();

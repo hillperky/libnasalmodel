@@ -10,5 +10,7 @@ void flip_matrix_horizontally();
 void measure_varint_byte_size();
 void sorted_set_intersection();
 void lomuto_partition_pivot();
+void count_narcissistic_in_range();
+void compute_longitudinal_parity();
 
 #endif
