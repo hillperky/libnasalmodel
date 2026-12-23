@@ -57,3 +57,14 @@ void measure_varint_byte_size() {
     int result = total;
     (void)result;
 }
+
+void replace_digits_with_shifted_letters() {
+    std::string s = "a1c1e1";
+    for (std::size_t i = 1; i < s.size(); i += 2) {
+        if (s[i] >= '0' && s[i] <= '9') {
+            int shifted = s[i - 1] + (s[i] - '0');
+            s[i] = static_cast<char>(shifted > 'z' ? 'z' : shifted);
+        }
+    }
+    (void)s;
+}

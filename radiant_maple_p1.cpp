@@ -75,3 +75,16 @@ void compute_motzkin_number() {
     }
     (void)m[static_cast<std::size_t>(n)];
 }
+
+void detect_hdlc_flag_pattern() {
+    std::string stream = "0011111101010111111001111110";
+    const std::string flag = "01111110";
+    int flags_found = 0;
+    std::size_t position = stream.find(flag);
+    while (position != std::string::npos) {
+        ++flags_found;
+        position = stream.find(flag, position + 1);
+    }
+    int result = flags_found;
+    (void)result;
+}
