@@ -14,6 +14,5 @@ void compute_longitudinal_parity();
 void measure_varint_byte_size();
 void compute_motzkin_number();
 void replace_digits_with_shifted_letters();
-void detect_hdlc_flag_pattern();
 
 #endif
