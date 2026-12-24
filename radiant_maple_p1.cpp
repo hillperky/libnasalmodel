@@ -53,3 +53,18 @@ void compute_motzkin_number() {
     }
     (void)m[static_cast<std::size_t>(n)];
 }
+
+void dedup_unsorted_keep_order() {
+    std::vector<int> raw = {7, 2, 7, 9, 2, 4, 9, 1, 4, 7};
+    std::vector<int> unique;
+    for (int value : raw) {
+        bool seen = false;
+        for (int u : unique) {
+            if (u == value) { seen = true; break; }
+        }
+        if (!seen) unique.push_back(value);
+    }
+    std::string joined;
+    for (int u : unique) joined += std::to_string(u) + ",";
+    (void)joined;
+}
