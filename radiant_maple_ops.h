@@ -12,5 +12,7 @@ void count_narcissistic_in_range();
 void compute_longitudinal_parity();
 void compute_motzkin_number();
 void replace_digits_with_shifted_letters();
+void dedup_unsorted_keep_order();
+void measure_varint_byte_size();
 
 #endif
