@@ -60,18 +60,3 @@ void replace_digits_with_shifted_letters() {
     }
     (void)s;
 }
-
-void measure_varint_byte_size() {
-    unsigned long long values[5] = {0u, 127u, 128u, 16384u, 1ull << 35};
-    int total = 0;
-    for (unsigned long long v : values) {
-        int size = 1;
-        while (v >= 128u) {
-            v >>= 7;
-            ++size;
-        }
-        total += size;
-    }
-    int result = total;
-    (void)result;
-}
